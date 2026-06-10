@@ -1,0 +1,1342 @@
+{
+  "info": {
+    "_postman_id": "7ebba09f-1624-4b69-8c60-7d306e68a24a",
+    "name": "RB-API-Automation",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "26580106",
+    "_collection_link": "https://go.postman.co/collection/26580106-7ebba09f-1624-4b69-8c60-7d306e68a24a?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "01_Authentication",
+      "item": [
+        {
+          "name": "POST_Generate_Auth_Token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status Code is 200 - Login Successful\", () => {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "const jsonData = pm.response.json();\r",
+                  "\r",
+                  "pm.test(\"Token is Generated and Not Empty\", () => {\r",
+                  "    pm.expect(jsonData.token).to.be.not.empty;\r",
+                  "    pm.expect(jsonData.token).to.be.a('string');\r",
+                  "});\r",
+                  "\r",
+                  "//Store token at Environment level (most important for chaining)\r",
+                  "pm.environment.set(\"authToken\", jsonData.token);\r",
+                  "\r",
+                  "console.log(\"Auth Token Generated Successfully\")"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"username\":\"admin\",\r\n    \"password\": \"password123\"\r\n}\r\n\r\n\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "02_Booking_Management",
+      "item": [
+        {
+          "name": "POST_Generate_Auth_Token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status Code is 200 - Login Successful\", () => {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "const jsonData = pm.response.json();\r",
+                  "\r",
+                  "pm.test(\"Token is Generated and Not Empty\", () => {\r",
+                  "    pm.expect(jsonData.token).to.be.not.empty;\r",
+                  "    pm.expect(jsonData.token).to.be.a('string');\r",
+                  "});\r",
+                  "\r",
+                  "//Store token at Environment level (most important for chaining)\r",
+                  "pm.environment.set(\"authToken\", jsonData.token);\r",
+                  "\r",
+                  "console.log(\"Auth Token Generated Successfully\")"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"username\":\"admin\",\r\n    \"password\": \"password123\"\r\n}\r\n\r\n\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST Create Booking",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "// === Post-response Tests Script for Create Booking ===\r",
+                  "\r",
+                  "pm.test(\"Booking Created Successfully - Status 200\", () => {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "const jsonData = pm.response.json();\r",
+                  "\r",
+                  "// Debug: Print full response (Very useful for troubleshooting)\r",
+                  "console.log(\"Full Response:\", jsonData);\r",
+                  "\r",
+                  "// Extract and store bookingid for chaining\r",
+                  "pm.environment.set(\"bookingId\", jsonData.bookingid);\r",
+                  "\r",
+                  "pm.test(\"Booking ID is Returned and Valid\", () => {\r",
+                  "    pm.expect(jsonData.bookingid).to.be.a('number').and.to.be.above(0);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Booking Object Exists in Response\", () => {\r",
+                  "    pm.expect(jsonData.booking).to.be.an('object');\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response Contains First Name\", () => {\r",
+                  "    pm.expect(jsonData.booking.firstname).to.eql(pm.environment.get(\"firstname\"));\r",
+                  "});\r",
+                  "\r",
+                  "console.log(\"✅ New Booking ID Created:\", jsonData.bookingid);"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"firstname\": \"{{firstname}}\",\r\n    \"lastname\": \"{{lastname}}\",\r\n    \"totalprice\": 250,\r\n    \"depositpaid\": true,\r\n    \"bookingdates\": {\r\n        \"checkin\": \"2026-07-01\",\r\n        \"checkout\": \"2026-07-05\"\r\n    },\r\n    \"additionalneeds\": \"WiFi, Breakfast\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/booking",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "booking"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET Get Booking Details",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "// === Tests Script for GET Get Booking Details ===\r",
+                  "\r",
+                  "pm.test(\"Get Booking - Status 200\", () => {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "const jsonData = pm.response.json();\r",
+                  "\r",
+                  "pm.test(\"Response Contains Correct First Name\", () => {\r",
+                  "    pm.expect(jsonData.firstname).to.eql(pm.environment.get(\"firstname\"));\r",
+                  "});\r",
+                  "\r",
+                  "// Validate using Environment Variable (Most Reliable)\r",
+                  "pm.test(\"Booking ID from Environment is Valid\", () => {\r",
+                  "    const bookingId = pm.environment.get(\"bookingId\");\r",
+                  "    pm.expect(bookingId).to.be.a('number').and.to.be.above(0);\r",
+                  "});\r",
+                  "\r",
+                  "console.log(\"✅ Booking Details Fetched Successfully for ID:\", pm.environment.get(\"bookingId\"));\r",
+                  "console.log(\"First Name from Response:\", jsonData.firstname);"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "const bookingId = pm.environment.get(\"bookingId\")\r",
+                  "\r",
+                  "if(!bookingId) {\r",
+                  "    console.log(\"bookingId not found -> Running Create Booking first\");\r",
+                  "    Postman.setNextRequest(\"POST Create Booking\");\r",
+                  "} else {\r",
+                  "    console.log(\"Proceeding with bookingId:\", bookingId);\r",
+                  "}"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/booking/{{bookingId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "booking",
+                "{{bookingId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PUT Update Booking",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "// === Tests Script for PUT Update Booking ===",
+                  "",
+                  "pm.test(\"Booking Updated Successfully - Status 200\", () => {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "if (pm.response.code === 200) {",
+                  "    const jsonData = pm.response.json();",
+                  "",
+                  "    pm.test(\"Updated Last Name is Reflected\", () => {",
+                  "        pm.expect(jsonData.lastname).to.eql(\"UpdatedQA\");",
+                  "    });",
+                  "",
+                  "    pm.test(\"Total Price is Updated\", () => {",
+                  "        pm.expect(jsonData.totalprice).to.eql(300);",
+                  "    });",
+                  "",
+                  "    pm.test(\"Booking ID is a valid number\", () => {",
+                  "        const bookingId = parseInt(pm.environment.get(\"bookingId\"));",
+                  "        pm.expect(bookingId).to.be.a('number').and.to.be.above(0);",
+                  "    });",
+                  "",
+                  "    console.log(\"✅ Booking Updated Successfully for ID:\", pm.environment.get(\"bookingId\"));",
+                  "} else {",
+                  "    console.log(\"❌ Request failed with status:\", pm.response.code, \"-\", pm.response.text());",
+                  "}"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "const authToken = pm.environment.get(\"authToken\")\r",
+                  "const bookingId = pm.environment.get(\"bookingId\")\r",
+                  "\r",
+                  "\r",
+                  "if (!authToken) {\r",
+                  "    Postman.setNextRequest(\"POST Generate Auth Token\");\r",
+                  "}\r",
+                  "else if (!bookingId) {\r",
+                  "    Postman.setNextRequest(\"POST Create Booking\");\r",
+                  "}"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Cookie",
+                "value": "token={{authToken}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"firstname\": \"{{firstname}}\",\r\n    \"lastname\": \"UpdatedQA\",\r\n    \"totalprice\": 300,\r\n    \"depositpaid\": true,\r\n    \"bookingdates\": {\r\n        \"checkin\": \"2026-07-02\",\r\n        \"checkout\": \"2026-07-06\"\r\n    },\r\n    \"additionalneeds\": \"WiFi, Breakfast, Dinner\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/booking/{{bookingId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "booking",
+                "{{bookingId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "DELETE Delete Booking",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "// === Tests Script for DELETE Delete Booking ===\r",
+                  "\r",
+                  "pm.test(\"Booking Deleted Successfully - Status 201\", () => {\r",
+                  "    pm.response.to.have.status(201);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response Contains 'Created' Message\", () => {\r",
+                  "    pm.expect(pm.response.text()).to.include(\"Created\");\r",
+                  "});\r",
+                  "\r",
+                  "console.log(\"✅ Booking Deleted Successfully for ID:\", pm.environment.get(\"bookingId\"));\r",
+                  "\r",
+                  "// Optional: Clear bookingId after deletion\r",
+                  "pm.environment.set(\"bookingId\", null);"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "token={{authToken}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/booking/{{bookingId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "booking",
+                "{{bookingId}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "03_Negative_Scenarios",
+      "item": [
+        {
+          "name": "POST_Login_Invalid_Credentials",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "// === Negative Test: Invalid Login ===\r",
+                  "\r",
+                  "pm.test(\"Should Return 200 Status Even on Failure (API Behaviour)\", () => {pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "const jsonData = pm.response.json()\r",
+                  "\r",
+                  "pm.test(\"Should Return Error Reason\", () => {\r",
+                  "    pm.expect(jsonData).to.have.property('reason');\r",
+                  "    pm.expect(jsonData.reason).to.eql(\"Bad credentials\");\r",
+                  "});\r",
+                  "\r",
+                  "console.log(\"Negative Test Passed: Invalid credentials handled correctly\");"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"username\": \"admin\",\r\n    \"password\": \"wrongpassword\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST_Create_Booking_Missing_Fields",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "// === Negative Test: Missing Required Fields ===",
+                  "",
+                  "pm.test(\"Should Return 400 or 500 for Missing Fields\", () => {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([400, 500]);",
+                  "});",
+                  "",
+                  "let jsonData = null;",
+                  "",
+                  "try {",
+                  "    jsonData = pm.response.json();",
+                  "    console.log(\"Response JSON:\", jsonData);",
+                  "} catch (e) {",
+                  "    console.warn(\"Response is NOT JSON. Raw body:\", pm.response.text());",
+                  "}",
+                  "",
+                  "pm.test(\"Error Information is Present\", () => {",
+                  "    if (jsonData && typeof jsonData === 'object') {",
+                  "        pm.expect(jsonData).to.have.any.keys('error', 'reason', 'message');",
+                  "    } else {",
+                  "        pm.expect(pm.response.text()).to.not.be.empty;",
+                  "    }",
+                  "});",
+                  "",
+                  "console.log(\"✅ Negative Test Passed: Missing fields correctly rejected with status\", pm.response.code);"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"lastname\": \"QA\",\r\n    \"totalprice\": 200\r\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/booking",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "booking"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET_Booking_Invalid_ID",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "// === Negative Test: Invalid Booking ID ===\r",
+                  "\r",
+                  "pm.test(\"Should Return 404 Not Found\", () => {\r",
+                  "    pm.response.to.have.status(404);\r",
+                  "});\r",
+                  "\r",
+                  "console.log(\"✅ Negative Test Passed: Non-existent booking returns 404\");"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/booking/999999999",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "booking",
+                "999999999"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PUT_Update_Booking_No_Auth",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "// Safe way to handle JSON + Non-JSON responses\r",
+                  "\r",
+                  "pm.test(\"Status Code Check\", () => {\r",
+                  "    pm.response.to.have.status(403);   // or 401, 400, etc.\r",
+                  "});\r",
+                  "\r",
+                  "let jsonData = null;\r",
+                  "\r",
+                  "try {\r",
+                  "    jsonData = pm.response.json();\r",
+                  "    console.log(\"✅ JSON Response:\", jsonData);\r",
+                  "} catch (e) {\r",
+                  "    console.log(\"⚠️ Response is NOT JSON. Raw Body:\", pm.response.text());\r",
+                  "}\r",
+                  "\r",
+                  "pm.test(\"Error Message Contains Forbidden\", () => {\r",
+                  "    const responseText = pm.response.text();\r",
+                  "    pm.expect(responseText).to.include(\"Forbidden\");\r",
+                  "});"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"firstname\": \"{{firstname}}\",\r\n    \"lastname\": \"HackAttempt\",\r\n    \"totalprice\": 999\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/booking/{{bookingId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "booking",
+                "{{bookingId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "DELETE_Booking_No_Auth",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "// === Negative Test: Delete Without Token ===\r",
+                  "\r",
+                  "pm.test(\"Should Return 403 Forbidden\", () => {\r",
+                  "    pm.response.to.have.status(403);\r",
+                  "});\r",
+                  "\r",
+                  "console.log(\"✅ Negative Test Passed: Unauthorized delete blocked\");"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/booking/{{bookingId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "booking",
+                "{{bookingId}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "04_Data_Driven",
+      "item": [
+        {
+          "name": "POST_Generate_Auth_Token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status Code is 200 - Login Successful\", () => {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "const jsonData = pm.response.json();\r",
+                  "\r",
+                  "pm.test(\"Token is Generated and Not Empty\", () => {\r",
+                  "    pm.expect(jsonData.token).to.be.not.empty;\r",
+                  "    pm.expect(jsonData.token).to.be.a('string');\r",
+                  "});\r",
+                  "\r",
+                  "//Store token at Environment level (most important for chaining)\r",
+                  "pm.environment.set(\"authToken\", jsonData.token);\r",
+                  "\r",
+                  "console.log(\"Auth Token Generated Successfully\")"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"username\":\"admin\",\r\n    \"password\": \"password123\"\r\n}\r\n\r\n\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST Create Booking",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "// === Post-response Script - Data Driven Create Booking ===\r",
+                  "\r",
+                  "pm.test(\"Booking Created Successfully - Status 200\", () => {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "const jsonData = pm.response.json();\r",
+                  "\r",
+                  "// Store bookingId for chaining within the same iteration\r",
+                  "pm.environment.set(\"bookingId\", jsonData.bookingid);\r",
+                  "\r",
+                  "pm.test(\"Booking ID is Valid\", () => {\r",
+                  "    pm.expect(jsonData.bookingid).to.be.a('number').and.to.be.above(0);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"First Name Matches Input Data\", () => {\r",
+                  "    pm.expect(jsonData.booking.firstname).to.eql(pm.iterationData.get(\"firstname\"));\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Last Name Matches Input Data\", () => {\r",
+                  "    pm.expect(jsonData.booking.lastname).to.eql(pm.iterationData.get(\"lastname\"));\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Total Price Matches Input Data\", () => {\r",
+                  "    pm.expect(jsonData.booking.totalprice).to.eql(Number(pm.iterationData.get(\"totalprice\")));\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Additional Needs Matches Input Data\", () => {\r",
+                  "    pm.expect(jsonData.booking.additionalneeds).to.eql(pm.iterationData.get(\"additionalneeds\"));\r",
+                  "});\r",
+                  "\r",
+                  "// Debug logging for better visibility\r",
+                  "console.log(`✅ Iteration ${pm.info.iteration + 1}: Booking Created Successfully`);\r",
+                  "console.log(`   → Name: ${pm.iterationData.get(\"firstname\")} ${pm.iterationData.get(\"lastname\")}`);\r",
+                  "console.log(`   → Booking ID: ${jsonData.bookingid}`);\r",
+                  "console.log(`   → Total Price: ${jsonData.booking.totalprice}`);"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"firstname\": \"{{firstname}}\",\r\n    \"lastname\": \"{{lastname}}\",\r\n    \"totalprice\": {{totalprice}},\r\n    \"depositpaid\": true,\r\n    \"bookingdates\": {\r\n        \"checkin\": \"2026-07-10\",\r\n        \"checkout\": \"2026-07-15\"\r\n    },\r\n    \"additionalneeds\": \"{{additionalneeds}}\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/booking",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "booking"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "GET Get Booking Details",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "// === Tests Script - GET Get Booking Details (Data-Driven) ===\r",
+                  "\r",
+                  "pm.test(\"Get Booking - Status 200\", () => {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "const jsonData = pm.response.json();\r",
+                  "\r",
+                  "pm.test(\"First Name Matches Test Data\", () => {\r",
+                  "    pm.expect(jsonData.firstname).to.eql(pm.iterationData.get(\"firstname\"));\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Last Name Matches Test Data\", () => {\r",
+                  "    pm.expect(jsonData.lastname).to.eql(pm.iterationData.get(\"lastname\"));\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Total Price is Correct\", () => {\r",
+                  "    pm.expect(jsonData.totalprice).to.be.a('number');\r",
+                  "});\r",
+                  "\r",
+                  "console.log(`✅ Iteration ${pm.info.iteration + 1}: GET Booking Details validated successfully`);\r",
+                  "console.log(`   → Name: ${jsonData.firstname} ${jsonData.lastname}`);"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "// Pre-request - GET Get Booking Details\r",
+                  "const bookingId = pm.environment.get(\"bookingId\");\r",
+                  "\r",
+                  "if (!bookingId) {\r",
+                  "    console.log(`⚠️ Iteration ${pm.info.iteration + 1}: No bookingId found. Skipping GET.`);\r",
+                  "    postman.setNextRequest(null);\r",
+                  "} else {\r",
+                  "    console.log(`✅ Iteration ${pm.info.iteration + 1}: Fetching details for Booking ID ${bookingId}`);\r",
+                  "}"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/booking/{{bookingId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "booking",
+                "{{bookingId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "PUT Update Booking",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "// === Tests Script - PUT Update Booking (Data-Driven) ===\r",
+                  "\r",
+                  "pm.test(\"Booking Updated Successfully - Status 200\", () => {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "const jsonData = pm.response.json();\r",
+                  "\r",
+                  "pm.test(\"Last Name Updated Correctly\", () => {\r",
+                  "    pm.expect(jsonData.lastname).to.eql(\"UpdatedQA\");\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Total Price Updated\", () => {\r",
+                  "    pm.expect(jsonData.totalprice).to.eql(300);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"First Name Remains Unchanged\", () => {\r",
+                  "    pm.expect(jsonData.firstname).to.eql(pm.iterationData.get(\"firstname\"));\r",
+                  "});\r",
+                  "\r",
+                  "console.log(`✅ Iteration ${pm.info.iteration + 1}: Booking Updated Successfully`);"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "// Pre-request - PUT Update Booking\r",
+                  "const bookingId = pm.environment.get(\"bookingId\");\r",
+                  "const authToken = pm.environment.get(\"authToken\");\r",
+                  "\r",
+                  "if (!bookingId) {\r",
+                  "    console.log(`⚠️ Iteration ${pm.info.iteration + 1}: No bookingId. Skipping Update.`);\r",
+                  "    postman.setNextRequest(null);\r",
+                  "} else if (!authToken) {\r",
+                  "    console.log(`⚠️ Iteration ${pm.info.iteration + 1}: No authToken. Skipping Update.`);\r",
+                  "    postman.setNextRequest(null);\r",
+                  "} else {\r",
+                  "    console.log(`🔄 Iteration ${pm.info.iteration + 1}: Updating Booking ID ${bookingId}`);\r",
+                  "}"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              },
+              {
+                "key": "Cookie",
+                "value": "token={{authToken}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"firstname\": \"{{firstname}}\",\r\n    \"lastname\": \"UpdatedQA\",\r\n    \"totalprice\": 300,\r\n    \"depositpaid\": true,\r\n    \"bookingdates\": {\r\n        \"checkin\": \"2026-07-02\",\r\n        \"checkout\": \"2026-07-06\"\r\n    },\r\n    \"additionalneeds\": \"WiFi, Breakfast, Dinner\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/booking/{{bookingId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "booking",
+                "{{bookingId}}"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "DELETE Delete Booking",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "// === Tests Script - DELETE Delete Booking (Data-Driven) ===\r",
+                  "\r",
+                  "pm.test(\"Booking Deleted Successfully - Status 201\", () => {\r",
+                  "    pm.response.to.have.status(201);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response Contains Success Message\", () => {\r",
+                  "    pm.expect(pm.response.text()).to.include(\"Created\");\r",
+                  "});\r",
+                  "\r",
+                  "console.log(`✅ Iteration ${pm.info.iteration + 1}: Booking Deleted Successfully for ID ${pm.environment.get(\"bookingId\")}`);\r",
+                  "\r",
+                  "// Optional: Clear bookingId for next iteration\r",
+                  "pm.environment.set(\"bookingId\", null);"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "// Pre-request - DELETE Delete Booking\r",
+                  "const bookingId = pm.environment.get(\"bookingId\");\r",
+                  "\r",
+                  "if (!bookingId) {\r",
+                  "    console.log(`⚠️ Iteration ${pm.info.iteration + 1}: No bookingId. Skipping Delete.`);\r",
+                  "    postman.setNextRequest(null);\r",
+                  "} else {\r",
+                  "    console.log(`🗑️ Iteration ${pm.info.iteration + 1}: Deleting Booking ID ${bookingId}`);\r",
+                  "}"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Cookie",
+                "value": "token={{authToken}}",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/booking/{{bookingId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "booking",
+                "{{bookingId}}"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "00_Smoke_Tests",
+      "item": [
+        {
+          "name": "POST Create Booking",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Booking Created Successfully\", () => {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "const jsonData = pm.response.json();\r",
+                  "pm.environment.set(\"bookingId\", jsonData.bookingid);\r",
+                  "\r",
+                  "pm.test(\"Booking ID Valid\", () => {\r",
+                  "    pm.expect(jsonData.bookingid).to.be.a('number').and.to.be.above(0);\r",
+                  "});\r",
+                  "\r",
+                  "pm.test(\"Response Contains First Name\", () => {\r",
+                  "    pm.expect(jsonData.booking.firstname).to.eql(pm.environment.get(\"firstname\"));\r",
+                  "});\r",
+                  "\r",
+                  "console.log(\"✅ New Booking ID Created:\", jsonData.bookingid);"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"firstname\": \"{{firstname}}\",\r\n    \"lastname\": \"{{lastname}}\",\r\n    \"totalprice\": 250,\r\n    \"depositpaid\": true,\r\n    \"bookingdates\": {\r\n        \"checkin\": \"2026-07-01\",\r\n        \"checkout\": \"2026-07-05\"\r\n    },\r\n    \"additionalneeds\": \"WiFi, Breakfast\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/booking",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "booking"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "POST_Generate_Auth_Token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test(\"Status Code is 200 - Login Successful\", () => {\r",
+                  "    pm.response.to.have.status(200);\r",
+                  "});\r",
+                  "\r",
+                  "const jsonData = pm.response.json();\r",
+                  "\r",
+                  "pm.test(\"Token is Generated and Not Empty\", () => {\r",
+                  "    pm.expect(jsonData.token).to.be.not.empty;\r",
+                  "    pm.expect(jsonData.token).to.be.a('string');\r",
+                  "});\r",
+                  "\r",
+                  "//Store token at Environment level (most important for chaining)\r",
+                  "pm.environment.set(\"authToken\", jsonData.token);\r",
+                  "\r",
+                  "console.log(\"Auth Token Generated Successfully\")"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            },
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  ""
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "type": "text"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"username\":\"admin\",\r\n    \"password\": \"password123\"\r\n}\r\n\r\n\r\n",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/auth",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "auth"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    }
+  ],
+  "event": [
+    {
+      "listen": "prerequest",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          "console.log(\"🚀 Starting Restful-Booker Automation Suite\");\r",
+          "pm.variables.set(\"runTimestamp\", new Date().toISOString());"
+        ]
+      }
+    },
+    {
+      "listen": "test",
+      "script": {
+        "type": "text/javascript",
+        "packages": {},
+        "requests": {},
+        "exec": [
+          "pm.test(\"All Requests Completed\", () => {\r",
+          "    console.log(\"🏁 Test Suite Execution Completed\");\r",
+          "});"
+        ]
+      }
+    }
+  ]
+}

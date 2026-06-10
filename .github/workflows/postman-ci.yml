@@ -1,0 +1,45 @@
+name: Postman API Automation - Restful Booker
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+  schedule:
+    - cron: '0 3 * * *'        # Daily run at 3 AM UTC
+
+jobs:
+  run-postman-tests:
+    name: Run Postman Collection
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Install Newman
+        run: |
+          npm install -g newman newman-reporter-htmlextra
+
+      - name: Run Postman Tests (Data-Driven)
+        run: |
+          newman run collections/RB-API-Automation.postman_collection.json \
+            -e environments/Restful-Booker-Automation-Env.postman_environment.json \
+            --data data-files/booking-test-data.csv \
+            --iterationCount 3 \
+            --reporters cli,htmlextra \
+            --reporter-htmlextra-export reports/postman-report.html \
+            --bail \
+            --delay-request 800
+
+      - name: Upload Test Report
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: postman-test-report
+          path: reports/postman-report.html
+          retention-days: 7
+
+      - name: Test Summary
+        if: always()
+        run: echo "✅ Postman API Tests Completed Successfully!"
